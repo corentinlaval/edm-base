@@ -1,4 +1,4 @@
-# Explorateur multimodal — base du cours EDM
+# Explorateur Vélib' — base du cours EDM
 
 Environnement commun du cours *Exploration de données multimodales* (Télécom Saint-Étienne).
 Une seule commande lance l'application, sur Windows, macOS (Intel ou Apple Silicon) et Linux.
@@ -42,22 +42,25 @@ Rien à installer, un navigateur suffit (compte GitHub personnel requis, quota g
 
 - Le code est dans `app/`, les données dans `data/`.
 - Modifiez un fichier et enregistrez : l'application se recharge toute seule, sans relancer Docker.
-- Une nouvelle page = un nouveau fichier dans `app/pages/` (ex. `2_Images.py`).
-- Une nouvelle bibliothèque = une ligne dans `requirements.txt`, puis `docker compose up --build`.
+- Une nouvelle page = un nouveau fichier dans `app/pages/` (ex. `2_Voix.py`). Le numéro fixe l'ordre dans le menu.
+- Nouvelles données = remplacer ou ajouter un fichier dans `data/` (même format de colonnes que `stations.csv`).
+- Besoin d'une nouvelle bibliothèque : demandez à l'enseignant (il met à jour l'image du cours).
 
 ## Structure
 
 ```
 edm-base/
-├── Dockerfile            # recette de l'image
-├── docker-compose.yml    # lancement en une commande
-├── requirements.txt      # bibliothèques Python (versions fixées)
+├── Dockerfile               # recette de l'image (enseignant)
+├── docker-compose.yml       # lancement en une commande
+├── requirements.txt         # bibliothèques Python (enseignant)
 ├── app/
-│   ├── Accueil.py        # page d'accueil
+│   ├── Accueil.py           # carte des stations + filtres
+│   ├── velib.py             # chargement des données, indicateurs (module partagé)
 │   └── pages/
-│       └── 1_Diagnostic.py
+│       ├── 1_Fiche_station.py   # fiche d'une station
+│       └── 9_Diagnostic.py      # vérification de l'environnement
 └── data/
-    └── exemple.csv
+    └── stations.csv         # export open data Vélib' (séparateur ;)
 ```
 
 ## Réseau de l'université (proxy)

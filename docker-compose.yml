@@ -7,6 +7,10 @@ services:
     container_name: edm-app
     ports:
       - "8501:8501"
+    environment:
+      - HTTP_PROXY=${HTTP_PROXY:-}
+      - HTTPS_PROXY=${HTTPS_PROXY:-}
+      - NO_PROXY=localhost,127.0.0.1
     volumes:
       # Le code et les données restent sur votre machine : on les modifie dans VS Code,
       # l'appli se met à jour toute seule, rien n'est perdu si le conteneur est supprimé.

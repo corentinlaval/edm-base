@@ -9,7 +9,7 @@ from pathlib import Path
 
 import streamlit as st
 
-st.set_page_config(page_title="Diagnostic", page_icon="🩺")
+
 st.title("Diagnostic de l'environnement")
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data"
